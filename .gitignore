@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados brutos da ANAC (grandes demais para o Git; ver README)
+data/raw/*
+!data/raw/.gitkeep
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/
