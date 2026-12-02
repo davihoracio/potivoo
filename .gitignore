@@ -12,6 +12,10 @@ venv/
 data/raw/*
 !data/raw/.gitkeep
 
+# Base processada, gerada pelo notebook 01 (regenerável, não precisa ir pro Git)
+data/processed/*
+!data/processed/.gitkeep
+
 # Sistema / editor
 .DS_Store
 .vscode/
