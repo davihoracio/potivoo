@@ -24,6 +24,19 @@ Classificação supervisionada com dados públicos da ANAC, entregue como um app
 
 Os CSVs brutos não ficam no Git. Baixe os arquivos mensais e salve em `data/raw/` sem editá-los.
 
+**Fonte:** VRA — [Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais.
+
+- **Período usado:** _(Letícia, issue 1)_
+- **Data do download:** _(Letícia, issue 1)_
+
+### Como baixar os dados
+
+1. Acesse a página do VRA no link acima.
+2. Baixe o CSV de cada mês do período indicado acima.
+3. Salve todos os arquivos em `data/raw/` (crie a pasta se não existir), **sem editar nem renomear**.
+4. Confira que há um arquivo por mês e que as colunas batem com o esperado pelo notebook 01.
+Os CSVs brutos não ficam no Git.
+
 ## Como rodar
 
 ```bash
@@ -56,3 +69,8 @@ potivoo/
 ├── slides/           # apresentação
 └── docs/PLANO.md     # cronograma e checklist
 ```
+
+## Equipe: 
+- **Anna Letícia Fernandes Barbosa - 20240018947**
+- **Davi Horácio de Souza - 20250059934** 
+- **Luiz Henrique Freire de França - 20250032190** 
