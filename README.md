@@ -70,8 +70,7 @@ potivoo/
 └── docs/PLANO.md     # cronograma e checklist
 ```
 
-## Contribuições previstas para cada integrante: 
-- **Letícia — P1 Dados:** coleta, limpeza, exploração e limitações dos dados.
-- **Davi — P2 Modelagem:** divisão temporal, modelo de árvores, limiar, avaliação e análise de erros.
-- **Luiz — P3 Produto:** README, features, dicionário, baseline e regressão logística, app, slides e entrega.
-
+## Equipe: 
+- **Anna Letícia Fernandes Barbosa - 20240018947**
+- **Davi Horácio de Souza - 20250059934** 
+- **Luiz Henrique Freire de França - 20250032190** 
