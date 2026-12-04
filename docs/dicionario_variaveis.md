@@ -26,6 +26,27 @@ Este documento descreve as colunas do dataset processado e as features criadas e
 | *Situação Voo* | texto | - | Resultado do voo (ex.: REALIZADO) | bruta | **Não: vazamento.** É o desfecho do voo |
 | *Código Justificativa* | texto | - | Motivo registrado para atraso ou cancelamento | bruta | **Não: vazamento.** É registrada depois do ocorrido |
 
+
+
+## Colunas da base processada
+ 
+| Nome | Tipo | Unidade | Descrição | Origem | Entra no modelo? |
+|---|---|---|---|---|---|
+| *empresa_aerea* | texto (ICAO) | código ICAO | Companhia aérea responsável pelo voo (ex.: GLO, MSI) | bruta | Sim: conhecida antes do voo |
+| *numero_voo* | texto | - | Número comercial do voo | bruta | Não: identificador com muitos valores distintos |
+| *codigo_autorizacao_di* | texto | - | Código de autorização/DI do voo | bruta | Não: identificador, traz pouca informação |
+| *tipo_linha* | texto | - | Código do tipo de linha aérea (nacional/internacional) | bruta | Não nesta etapa: conhecida antes do voo, mas ainda não avaliada |
+| *aerodromo_origem* | texto (ICAO) | código ICAO | Aeroporto de origem | bruta | Não: constante (sempre SBSG nesta base) |
+| *aerodromo_destino* | texto (ICAO) | código ICAO | Aeroporto de destino | bruta | Sim: conhecida antes do voo |
+| *partida_prevista* | datetime | data e hora (local) | Horário programado de partida | bruta | Sim, via features temporais: é decomposta em *hora*, *dia_semana*, *mes*, *feriado* e *vespera_feriado* |
+| *chegada_prevista* | datetime | data e hora (local) | Horário programado de chegada | bruta | Não nesta etapa: conhecida antes do voo, mas ainda não usada |
+| *partida_real* | datetime | data e hora (local) | Horário em que o voo efetivamente partiu; ausente em cancelados | bruta | **Não: vazamento.** Só é conhecida após a decolagem; serve apenas para construir o alvo |
+| *chegada_real* | datetime | data e hora (local) | Horário em que o voo efetivamente chegou; ausente em cancelados | bruta | **Não: vazamento.** Só é conhecida após o pouso |
+| *situacao_voo* | categórica | - | REALIZADO ou CANCELADO | bruta | **Não: vazamento.** É o desfecho do voo |
+| *codigo_justificativa* | numérica | - | Código de justificativa de atraso ou cancelamento | bruta | **Não: vazamento.** É registrada depois do ocorrido (e é quase 100% nula nesta base) |
+
+
+
 ## Features Criadas em src/features.py
 | Nome | Tipo | Unidade | Descrição | Origem | Entra no modelo? |
 |---|---|---|---|---|---|
