@@ -15,6 +15,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
+from .validate import validar_colunas
+
 RELEASE_URL = (
     "https://github.com/davihoracio/potivoo/releases/download/"
     "dados-v1/vra-2024-11_2026-10.zip"
@@ -46,7 +48,7 @@ def months() -> list[tuple[int, int]]:
 
 
 def file_name(year: int, month: int) -> str:
-    return f"VRA_{year}{month}.csv"
+    return f"VRA_{year}{month:02d}.csv"
 
 
 def missing_files() -> list[tuple[int, int]]:
@@ -124,6 +126,12 @@ def main() -> None:
         download_anac()
     else:
         download_release()
+
+    try:
+        validar_colunas([RAW_DIR / file_name(y, m) for y, m in months()])
+    except ValueError as erro:
+        print(erro)
+        sys.exit(1)
 
     if args.write_checksums:
         write_checksums()
