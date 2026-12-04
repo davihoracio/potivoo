@@ -26,8 +26,9 @@ Os CSVs brutos não ficam no Git. Baixe os arquivos mensais e salve em `data/raw
 
 **Fonte:** VRA — [Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais.
 
-- **Período usado:** _(Letícia, issue 1)_
-- **Data do download:** _(Letícia, issue 1)_
+- **Período usado:** novembro/2024 a outubro/2026 (24 meses)
+- **Data do download:** 02/12/2026
+
 
 ### Como baixar os dados
 
