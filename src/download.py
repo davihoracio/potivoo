@@ -51,6 +51,19 @@ def file_name(year: int, month: int) -> str:
     return f"VRA_{year}{month:02d}.csv"
 
 
+def anac_file_name(year: int, month: int) -> str:
+    """Nome usado pela ANAC e pelo zip da release, sem zero no mês."""
+    return f"VRA_{year}{month}.csv"
+
+
+def rename_old_files() -> None:
+    """Renomeia CSVs já baixados com o nome da ANAC, para não duplicar meses."""
+    for year, month in months():
+        old = RAW_DIR / anac_file_name(year, month)
+        if old.exists():
+            old.replace(RAW_DIR / file_name(year, month))
+
+
 def missing_files() -> list[tuple[int, int]]:
     return [(y, m) for y, m in months() if not (RAW_DIR / file_name(y, m)).exists()]
 
@@ -66,13 +79,15 @@ def download_release() -> None:
         urllib.request.urlretrieve(RELEASE_URL, zip_path)
         with zipfile.ZipFile(zip_path) as zf:
             for year, month in missing_files():
-                zf.extract(file_name(year, month), RAW_DIR)
+                member = zf.getinfo(anac_file_name(year, month))
+                member.filename = file_name(year, month)
+                zf.extract(member, RAW_DIR)
     print(f"CSVs extraídos em {RAW_DIR.relative_to(ROOT)}/")
 
 
 def anac_url(year: int, month: int) -> str:
     folder = f"{month:02d} - {MONTH_NAMES[month - 1]}"
-    return quote(f"{ANAC_URL}/{year}/{folder}/{file_name(year, month)}", safe=":/")
+    return quote(f"{ANAC_URL}/{year}/{folder}/{anac_file_name(year, month)}", safe=":/")
 
 
 def download_anac() -> None:
@@ -122,6 +137,7 @@ def main() -> None:
     args = parser.parse_args()
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
+    rename_old_files()
     if args.anac:
         download_anac()
     else:
