@@ -42,6 +42,8 @@ O teste (agosto a outubro de 2026, 2.284 voos, 14,0% atrasados) foi usado uma ú
 - A malha das companhias muda com o tempo; rotas novas ou raras têm poucos exemplos no treino.
 - O teste cobre só 3 meses e pode não representar a sazonalidade do ano inteiro.
 
+Versão detalhada, com os números da análise de erros, em `docs/limitacoes.md`.
+
 ## Dados
 
 - **Fonte:** VRA — [Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais
@@ -104,7 +106,8 @@ potivoo/
 ├── slides/               # apresentação
 └── docs/
     ├── PLANO.md                 # cronograma e checklist
-    └── dicionario_variaveis.md
+    ├── dicionario_variaveis.md
+    └── limitacoes.md
 ```
 
 ## Equipe e divisão de tarefas

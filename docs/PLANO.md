@@ -37,7 +37,7 @@ A análise fica pronta até quinta (03/12); o app e os slides vêm depois, nunca
 ## Dia 5 — Sex 04/12: erros e app
 
 - [x] P2: análise de erros: onde o modelo erra mais (companhia, faixa de horário, mês) e importância das variáveis
-- [ ] P1: escrever as limitações (só voos regulares, sem clima, mudanças de malha, generalização para outros aeroportos)
+- [x] P1: escrever as limitações (só voos regulares, sem clima, mudanças de malha, generalização para outros aeroportos)
 - [ ] P3: app com 3 páginas: "Vai atrasar?" (previsão + probabilidade), "Panorama" (gráficos da exploração), "Sobre o modelo" (métricas vs baseline e limitações)
 
 ## Dia 6 — Sáb 05/12: documentação e slides
@@ -65,7 +65,7 @@ A análise fica pronta até quinta (03/12); o app e os slides vêm depois, nunca
 - [x] Análise de erros feita e comentada
 - [ ] O notebook roda do início ao fim sem erros numa máquina limpa
 - [ ] Figuras com rótulos e unidades, legíveis no projetor
-- [ ] Limitações e fontes documentadas; contribuições de cada pessoa no README
+- [x] Limitações e fontes documentadas; contribuições de cada pessoa no README
 - [ ] Apresentação cabe em 10 min e todos falam
 - [ ] Cada integrante consegue explicar a pergunta, os dados, o método e as conclusões
 
