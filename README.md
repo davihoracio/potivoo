@@ -1,6 +1,6 @@
 # PotiVoo — Previsão de Atraso de Voos em Natal
 
-É possível prever se um voo partindo de Natal (SBSG) atrasará mais de 15 minutos usando companhia, destino, horário previsto, dia da semana e mês?
+É possível prever se um voo partindo de Natal (SBSG) atrasará mais de 15 minutos usando companhia, destino, horário previsto e dia da semana?
 
 Classificação supervisionada com dados públicos da ANAC, entregue como um app em Streamlit apoiado por notebooks documentados.
 
@@ -10,7 +10,7 @@ Classificação supervisionada com dados públicos da ANAC, entregue como um app
 |---|---|
 | Unidade de observação | Um voo regular com partida prevista de Natal |
 | Variável-alvo | `atrasou = 1` se partida real − partida prevista > 15 min |
-| Preditores | Companhia, destino, hora prevista, dia da semana, mês, feriado/véspera |
+| Preditores | Companhia, destino, hora prevista, dia da semana, feriado/véspera |
 | Baseline | Prever sempre a classe mais comum ("não atrasa") |
 | Modelos | Regressão logística e um modelo de árvores (Random Forest ou HistGradientBoosting) |
 | Divisão | Temporal: treino nos meses mais antigos, teste nos últimos 3 meses |
