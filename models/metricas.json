@@ -1,0 +1,91 @@
+{
+  "modelo": "Árvores (balanced)",
+  "limiar": 0.54,
+  "colunas": [
+    "empresa_aerea",
+    "aerodromo_destino",
+    "dia_semana",
+    "hora",
+    "feriado",
+    "vespera_feriado"
+  ],
+  "periodo_treino": {
+    "inicio": "2024-11-01",
+    "fim": "2026-07-31",
+    "voos": 15192,
+    "taxa_atraso": 0.1365850447604002
+  },
+  "periodo_teste": {
+    "inicio": "2026-08-01",
+    "fim": "2026-10-31",
+    "voos": 2284,
+    "taxa_atraso": 0.13966725043782838
+  },
+  "teste": {
+    "baseline": {
+      "f1": 0.0,
+      "precisao": 0.0,
+      "recall": 0.0,
+      "pr_auc": 0.13966725043782838,
+      "matriz_confusao": [
+        [
+          1965,
+          0
+        ],
+        [
+          319,
+          0
+        ]
+      ]
+    },
+    "modelo": {
+      "f1": 0.3619441571871768,
+      "precisao": 0.2700617283950617,
+      "recall": 0.54858934169279,
+      "pr_auc": 0.26443563685599936,
+      "matriz_confusao": [
+        [
+          1492,
+          473
+        ],
+        [
+          144,
+          175
+        ]
+      ]
+    }
+  },
+  "companhias": [
+    "AZU",
+    "GLO",
+    "HFY",
+    "JES",
+    "MSI",
+    "TAM",
+    "TAP"
+  ],
+  "destinos": [
+    "LPPR",
+    "LPPT",
+    "SABE",
+    "SAEZ",
+    "SBBE",
+    "SBBR",
+    "SBCF",
+    "SBDN",
+    "SBEG",
+    "SBFN",
+    "SBFZ",
+    "SBGL",
+    "SBGR",
+    "SBKP",
+    "SBMO",
+    "SBRF",
+    "SBRP",
+    "SBSP",
+    "SBSR",
+    "SBSV",
+    "SBUL",
+    "SUMU"
+  ]
+}
