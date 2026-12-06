@@ -5,38 +5,38 @@ A análise fica pronta até quinta (03/12); o app e os slides vêm depois, nunca
 ## Dia 1 — Seg 30/11: proposta e dados
 
 - [ ] Todos: reunião de 30 min para fechar pergunta, alvo (>15 min) e divisão de papéis
-- [ ] P2: montar a proposta de 2 slides (problema e dados / plano de execução) e enviar ao professor
-- [ ] P1: baixar os CSVs mensais do VRA (2 anos) e confirmar que têm partida prevista e real
+- [x] P2: montar a proposta de 2 slides (problema e dados / plano de execução) e enviar ao professor
+- [x] P1: baixar os CSVs mensais do VRA (2 anos) e confirmar que têm partida prevista e real
 - [x] P3: criar o repositório no GitHub com a estrutura de pastas, `.gitignore` e `requirements.txt`
 
 ## Dia 2 — Ter 01/12: preparação
 
-- [ ] P1: juntar os meses, filtrar partidas de SBSG, padronizar nomes de colunas, datas e fuso
-- [ ] P1: tratar cancelados (separar e excluir do alvo, documentando), duplicados e horários ausentes
-- [ ] P1: criar o alvo `atrasou` e o dicionário de variáveis (nome, tipo, unidade, descrição)
-- [ ] P2: escrever a função de divisão temporal treino/teste e separar o teste ANTES da exploração
-- [ ] P3: rascunhar o README (integrantes, pergunta, fonte e versão dos dados, como rodar)
+- [x] P1: juntar os meses, filtrar partidas de SBSG, padronizar nomes de colunas, datas e fuso
+- [x] P1: tratar cancelados (separar e excluir do alvo, documentando), duplicados e horários ausentes
+- [x] P1: criar o alvo `atrasou` e o dicionário de variáveis (nome, tipo, unidade, descrição)
+- [x] P2: escrever a função de divisão temporal treino/teste e separar o teste ANTES da exploração
+- [x] P3: rascunhar o README (integrantes, pergunta, fonte e versão dos dados, como rodar)
 
 ## Dia 3 — Qua 02/12: exploração (só no treino)
 
-- [ ] P1: taxa de atraso geral, por companhia, hora do dia, dia da semana, mês e destino
-- [ ] P1: distribuição dos minutos de atraso e investigação dos extremos (erro ou atraso real?)
-- [ ] P2: baseline (classe majoritária) e primeira regressão logística com pipeline (`ColumnTransformer` + `OneHotEncoder`)
-- [ ] P3: padronizar o estilo dos gráficos (títulos, rótulos, unidades) e salvar os melhores em `figures/`
-- [ ] Todos: acompanhamento de fim de semana 1 — checar a lista do slide 21 do professor
+- [x] P1: taxa de atraso geral, por companhia, hora do dia, dia da semana, mês e destino
+- [x] P1: distribuição dos minutos de atraso e investigação dos extremos (erro ou atraso real?)
+- [x] P2: baseline (classe majoritária) e primeira regressão logística com pipeline (`ColumnTransformer` + `OneHotEncoder`)
+- [x] P3: padronizar o estilo dos gráficos (títulos, rótulos, unidades) e salvar os melhores em `figures/`
+- [x] Todos: acompanhamento de fim de semana 1 — checar a lista do slide 21 do professor
 
 ## Dia 4 — Qui 03/12: modelagem
 
-- [ ] P2: modelo de árvores (Random Forest ou HistGradientBoosting) com validação cruzada temporal (`TimeSeriesSplit`) e ajuste modesto de hiperparâmetros
-- [ ] P2: tratar o desbalanceamento (`class_weight`) e escolher o limiar de decisão no treino
-- [ ] P2: avaliar UMA vez no teste: F1, recall, PR-AUC e matriz de confusão, lado a lado com o baseline
-- [ ] P2: salvar o pipeline final em `models/modelo.joblib`
+- [x] P2: modelo de árvores (Random Forest ou HistGradientBoosting) com validação cruzada temporal (`TimeSeriesSplit`) e ajuste modesto de hiperparâmetros
+- [x] P2: tratar o desbalanceamento (`class_weight`) e escolher o limiar de decisão no treino
+- [x] P2: avaliar UMA vez no teste: F1, recall, PR-AUC e matriz de confusão, lado a lado com o baseline
+- [x] P2: salvar o pipeline final em `models/modelo.joblib`
 - [ ] P1: revisar o notebook de modelagem procurando vazamento
 - [ ] P3: começar o app: layout, carregar o modelo, formulário (companhia, destino, data, hora)
 
 ## Dia 5 — Sex 04/12: erros e app
 
-- [ ] P2: análise de erros: onde o modelo erra mais (companhia, faixa de horário, mês) e importância das variáveis
+- [x] P2: análise de erros: onde o modelo erra mais (companhia, faixa de horário, mês) e importância das variáveis
 - [ ] P1: escrever as limitações (só voos regulares, sem clima, mudanças de malha, generalização para outros aeroportos)
 - [ ] P3: app com 3 páginas: "Vai atrasar?" (previsão + probabilidade), "Panorama" (gráficos da exploração), "Sobre o modelo" (métricas vs baseline e limitações)
 
@@ -58,11 +58,11 @@ A análise fica pronta até quinta (03/12); o app e os slides vêm depois, nunca
 
 ## Checklist de qualidade antes da entrega
 
-- [ ] O teste foi separado antes da exploração e usado uma única vez
-- [ ] Nenhum preditor depende de algo que só se sabe depois do voo
-- [ ] Transformações (encoding, escalonamento) ajustadas só no treino, dentro de um `Pipeline`
-- [ ] Todos os modelos comparados com o baseline nas mesmas métricas
-- [ ] Análise de erros feita e comentada
+- [x] O teste foi separado antes da exploração e usado uma única vez
+- [x] Nenhum preditor depende de algo que só se sabe depois do voo
+- [x] Transformações (encoding, escalonamento) ajustadas só no treino, dentro de um `Pipeline`
+- [x] Todos os modelos comparados com o baseline nas mesmas métricas
+- [x] Análise de erros feita e comentada
 - [ ] O notebook roda do início ao fim sem erros numa máquina limpa
 - [ ] Figuras com rótulos e unidades, legíveis no projetor
 - [ ] Limitações e fontes documentadas; contribuições de cada pessoa no README
