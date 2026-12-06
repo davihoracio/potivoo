@@ -10,14 +10,12 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-# Permite importar módulos de src/
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.features import criar_features
 
 
-# Caminhos
 MODEL_PATH = ROOT / "models" / "modelo.joblib"
 METRICAS_PATH = ROOT / "models" / "metricas.json"
 
@@ -28,9 +26,6 @@ st.set_page_config(
 )
 
 
-# ==========================================
-# CARREGAMENTO DOS ARQUIVOS
-# ==========================================
 
 @st.cache_data
 def load_metricas():
@@ -71,19 +66,13 @@ def encontrar_faixa_risco(score, faixas):
     return None
 
 
-# ==========================================
-# NAVEGAÇÃO
-# ==========================================
-
 pagina = st.sidebar.radio(
     "Página",
     ["Vai atrasar?", "Panorama", "Sobre o modelo"]
 )
 
 
-# ==========================================
-# PÁGINA 1: VAI ATRASAR?
-# ==========================================
+# Página 1 : vai atrasar? 
 
 if pagina == "Vai atrasar?":
 
@@ -121,8 +110,6 @@ if pagina == "Vai atrasar?":
                 companhias,
                 format_func=lambda x: x
             )
-
-            # Destinos existentes para a companhia selecionada
             destinos = list(metricas["rotas"][companhia].keys())
 
             destino = st.selectbox(
@@ -130,10 +117,8 @@ if pagina == "Vai atrasar?":
                 destinos
             )
 
-            # Quantidade de voos da rota no treinamento
             quantidade_rota = metricas["rotas"][companhia][destino]
 
-            # Quantidade total de voos da companhia
             quantidade_companhia = sum(
                 metricas["rotas"][companhia].values()
             )
@@ -169,9 +154,7 @@ if pagina == "Vai atrasar?":
                 "A estimativa pode ser pouco representativa."
             )
 
-        # ==================================
-        # PROCESSAMENTO DA PREVISÃO
-        # ==================================
+
 
         if enviar:
 
@@ -191,8 +174,7 @@ if pagina == "Vai atrasar?":
             colunas = metricas["colunas"]
             X = entrada[colunas]
 
-            # Saída do classificador
-            probabilidades = modelo.predict_proba(X)[0]
+            probabilidades = modelo.predict_proba(X)[0]#saída
 
             classes = list(modelo.classes_)
             indice_atraso = classes.index(1)
@@ -203,7 +185,7 @@ if pagina == "Vai atrasar?":
             limiar = metricas["limiar"]
             atrasara = score >= limiar
 
-            # Consulta à faixa histórica correspondente
+            # Consulta à faixa histórica
             faixa = encontrar_faixa_risco(
                 score,
                 metricas["faixas_risco"]
@@ -268,9 +250,8 @@ if pagina == "Vai atrasar?":
             )
 
 
-# ==========================================
-# PÁGINA 2: PANORAMA
-# ==========================================
+#pagina do panomara
+
 
 elif pagina == "Panorama":
 
@@ -282,9 +263,7 @@ elif pagina == "Panorama":
     )
 
 
-# ==========================================
-# PÁGINA 3: SOBRE O MODELO
-# ==========================================
+#pagina sobre o modelo
 
 else:
 
