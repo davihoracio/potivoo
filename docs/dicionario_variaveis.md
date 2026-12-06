@@ -25,7 +25,10 @@ Este documento descreve as colunas do dataset processado e as features criadas e
 | *partida_real* | Partida Real | datetime | data e hora (local) | Horário em que o voo efetivamente partiu; ausente em cancelados | bruta | **Não: vazamento.** Só é conhecida após a decolagem; serve apenas para construir o alvo |
 | *chegada_real* | Chegada Real | datetime | data e hora (local) | Horário em que o voo efetivamente chegou; ausente em cancelados | bruta | **Não: vazamento.** Só é conhecida após o pouso |
 | *situacao_voo* | Situação Voo | categórica | - | REALIZADO ou CANCELADO | bruta | **Não: vazamento.** É o desfecho do voo |
-| *codigo_justificativa* | Código Justificativa | numérica | - | Código de justificativa de atraso ou cancelamento | bruta | **Não: vazamento.** É registrada depois do ocorrido (e é quase 100% nula nesta base) |
+| *codigo_justificativa* | Código Justificativa | numérica | - | Código de justificativa de atraso ou cancelamento | bruta | **Não: vazamento.** É registrada depois do ocorrido (e é 100% nula nesta base) |
+| *atraso_minutos* | - | numérica | minutos | partida_real − partida_prevista; ausente quando não há alvo | derivada | **Não: vazamento.** Usa a partida real; serve só para construir o alvo |
+| *atrasou* | - | binária (0/1, ausente sem alvo) | - | 1 se atraso_minutos > 15, 0 caso contrário | derivada | É a variável-alvo |
+| *motivo_alvo_ausente* | - | categórica | - | Por que o alvo não pôde ser calculado: cancelado, sem horario previsto ou real, inconsistencia de data; vazio quando o alvo existe | derivada | Não: auxiliar, documenta as linhas sem alvo |
 
 
 
