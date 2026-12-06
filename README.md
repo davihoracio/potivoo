@@ -2,7 +2,7 @@
 
 É possível prever se um voo partindo de Natal (SBSG) atrasará mais de 15 minutos usando companhia, destino, horário previsto e dia da semana?
 
-Classificação supervisionada com dados públicos da ANAC, entregue como um app em Streamlit apoiado por notebooks documentados.
+**Trilha B (predição):** classificação supervisionada com dados públicos da ANAC, entregue como um app em Streamlit apoiado por notebooks documentados.
 
 ## Definição do problema
 
@@ -12,66 +12,107 @@ Classificação supervisionada com dados públicos da ANAC, entregue como um app
 | Variável-alvo | `atrasou = 1` se partida real − partida prevista > 15 min |
 | Preditores | Companhia, destino, hora prevista, dia da semana, feriado/véspera |
 | Baseline | Prever sempre a classe mais comum ("não atrasa") |
-| Modelos | Regressão logística e um modelo de árvores (Random Forest ou HistGradientBoosting) |
+| Modelos | Regressão logística e HistGradientBoosting com `class_weight="balanced"` (modelo final) |
 | Divisão | Temporal: treino nos meses mais antigos, teste nos últimos 3 meses |
+| Validação | `TimeSeriesSplit` (5 dobras) só no treino, para escolher o modelo, os hiperparâmetros e o limiar |
 | Métricas | F1, recall e PR-AUC da classe "atrasou", sempre comparados ao baseline |
 
 **Regra contra vazamento:** nada que só se sabe depois do voo (partida real, chegada real, situação) entra como preditor.
 
+## Principais resultados
+
+O teste (agosto a outubro de 2026, 2.284 voos, 14,0% atrasados) foi usado uma única vez, com o limiar de 0,54 escolhido antes no treino.
+
+| Métrica (classe "atrasou") | Baseline | Modelo final |
+|---|---|---|
+| F1 | 0,000 | 0,357 |
+| Recall | 0,000 | 0,542 |
+| Precisão | 0,000 | 0,267 |
+| PR-AUC | 0,140 | 0,263 |
+
+- O modelo encontra 173 dos 319 atrasos do teste, ao custo de 476 alarmes falsos.
+- O PR-AUC é quase o dobro do baseline, mas o sinal é fraco: companhia, destino e horário explicam só parte do atraso. O resto depende de fatores que não estão na base, como clima e tráfego.
+- A pontuação do modelo não é uma probabilidade calibrada: o peso `balanced` a infla (média de 0,45 contra uma taxa real de 0,14). Por isso o notebook 03 calcula a taxa real de atraso de cada faixa de pontuação, salva em `models/metricas.json`, que é o número a mostrar para o usuário.
+- Os erros se concentram em alguns casos: os voos da manhã quase nunca são marcados, e o modelo deixa passar 87% dos atrasos nessa faixa. Os detalhes estão no notebook 03.
+
+## Limitações
+
+- Cobre só voos regulares (VRA), sem fretados nem aviação geral, e só partidas de Natal: o resultado não se generaliza para outros aeroportos.
+- Não há dados de clima nem de tráfego aéreo, as principais causas de atraso que ficam de fora.
+- A malha das companhias muda com o tempo; rotas novas ou raras têm poucos exemplos no treino.
+- O teste cobre só 3 meses e pode não representar a sazonalidade do ano inteiro.
+
 ## Dados
 
-- Fonte: [VRA — Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais
-
-Os CSVs brutos não ficam no Git. Baixe os arquivos mensais e salve em `data/raw/` sem editá-los.
-
-**Fonte:** VRA — [Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais.
-
+- **Fonte:** VRA — [Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais
 - **Período usado:** novembro/2024 a outubro/2026 (24 meses)
 - **Data do download:** 02/12/2026
+- **Integridade:** o SHA-256 de cada arquivo está em `data/checksums.sha256`
 
+Os CSVs brutos não ficam no Git. O `src.download` baixa uma cópia idêntica dos 24 arquivos, publicada numa release deste repositório, e confere os checksums.
 
-### Como baixar os dados
+### Condições de uso, privacidade e representatividade
 
-1. Acesse a página do VRA no link acima.
-2. Baixe o CSV de cada mês do período indicado acima.
-3. Salve todos os arquivos em `data/raw/` (crie a pasta se não existir), **sem editar nem renomear**.
-4. Confira que há um arquivo por mês e que as colunas batem com o esperado pelo notebook 01.
-Os CSVs brutos não ficam no Git.
+- **Uso:** o VRA é publicado pela ANAC no seu portal de dados abertos. Pela Política de Dados Abertos do Poder Executivo federal (Decreto nº 8.777/2016), dados abertos são disponibilizados sob licença aberta, que permite usar, cruzar e redistribuir os dados desde que se credite a fonte. A cópia na release deste repositório mantém os arquivos sem alteração e cita a ANAC como fonte.
+- **Privacidade:** a base não tem dados pessoais. Cada linha é um voo, com companhia, número do voo, aeroportos e horários; não há passageiros nem tripulantes.
+- **Representatividade:** a base cobre só voos regulares, e o projeto usa só as partidas de Natal. Voos cancelados e voos sem horário previsto ou real ficam fora do alvo; o notebook 01 documenta quantos são e por quê.
+
+O dicionário de variáveis está em `docs/dicionario_variaveis.md`.
 
 ## Como rodar
+
+Requer Python 3.11 ou mais novo (o projeto foi desenvolvido com o 3.13).
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# notebooks, na ordem
+# 1. dados: baixa os 24 CSVs para data/raw/ e confere os checksums
+python -m src.download
+# alternativa, direto do site da ANAC (mais lento): python -m src.download --anac
+
+# 2. notebooks, nesta ordem: 01 (gera data/processed/), 02 e 03 (gera models/ e figures/03_*)
 jupyter notebook notebooks/
 
-# app
+# 3. testes
+python -m pytest
+
+# 4. app
 streamlit run app/app.py
 ```
+
+O notebook 03 regrava `models/modelo.joblib` e `models/metricas.json`. O modelo salvo depende da versão do scikit-learn: use as versões do `requirements.txt`.
 
 ## Estrutura
 
 ```
 potivoo/
 ├── data/
-│   ├── raw/          # CSVs originais da ANAC (fora do Git, nunca editar)
-│   └── processed/    # base limpa gerada pelo notebook 01
+│   ├── raw/              # CSVs originais da ANAC (fora do Git, nunca editar)
+│   ├── processed/        # base limpa gerada pelo notebook 01 (fora do Git)
+│   └── checksums.sha256  # SHA-256 dos CSVs brutos
 ├── notebooks/
 │   ├── 01_preparacao.ipynb
 │   ├── 02_exploracao.ipynb
 │   └── 03_modelagem.ipynb
-├── src/              # funções reutilizadas (limpeza, features)
-├── models/           # modelo.joblib
-├── app/app.py        # app Streamlit
-├── figures/          # gráficos exportados
-├── slides/           # apresentação
-└── docs/PLANO.md     # cronograma e checklist
+├── src/                  # download, validação, divisão temporal, features e estilo dos gráficos
+├── tests/                # testes do src/
+├── models/               # modelo.joblib e metricas.json
+├── app/app.py            # app Streamlit
+├── figures/              # gráficos exportados
+├── slides/               # apresentação
+└── docs/
+    ├── PLANO.md                 # cronograma e checklist
+    └── dicionario_variaveis.md
 ```
 
-## Equipe: 
-- **Anna Letícia Fernandes Barbosa - 20240018947**
-- **Davi Horácio de Souza - 20250059934** 
-- **Luiz Henrique Freire de França - 20250032190** 
+## Equipe e divisão de tarefas
+
+| Integrante | Matrícula | Papel | Responsável por |
+|---|---|---|---|
+| Anna Letícia Fernandes Barbosa | 20240018947 | Dados | Coleta, limpeza e preparação (notebook 01), exploração (notebook 02), revisão de vazamento e limitações |
+| Davi Horácio de Souza | 20250059934 | Modelagem | Divisão temporal, download dos dados, modelo de árvores com validação temporal, desbalanceamento e limiar, avaliação no teste e análise de erros (notebook 03) |
+| Luiz Henrique Freire de França | 20250032190 | Produto | README, features, dicionário de variáveis, estilo dos gráficos, baseline e regressão logística, app, slides e entrega |
+
+As tarefas de cada pessoa estão nas [issues](https://github.com/davihoracio/potivoo/issues) e no `docs/PLANO.md`. Todos revisam o trabalho dos outros e devem conseguir explicar o projeto inteiro.
