@@ -46,6 +46,16 @@ def formatar_decimal(valor):
     return f"{valor:.3f}".replace(".", ",")
 
 
+def formatar_score(valor):
+    """Formata scores do classificador, que não são probabilidades."""
+    return f"{valor:.2f}".replace(".", ",")
+
+
+def formatar_inteiro(valor):
+    """Formata inteiros com separador de milhar brasileiro."""
+    return f"{valor:,}".replace(",", ".")
+
+
 def encontrar_faixa_risco(score, faixas):
     """Localiza a faixa histórica correspondente ao score do modelo."""
     for faixa in faixas:
@@ -67,7 +77,7 @@ def mostrar_figura(nome, titulo, interpretacao):
     caminho = FIGURES_PATH / nome
 
     if caminho.exists():
-        st.image(str(caminho), caption=titulo, use_container_width=True)
+        st.image(str(caminho), caption=titulo, width="stretch")
         st.markdown(f"**Interpretação:** {interpretacao}")
     else:
         st.warning(f"Figura não encontrada: {nome}")
@@ -99,6 +109,7 @@ if pagina == "Vai atrasar?":
     elif not MODEL_PATH.exists():
         st.info(
             "O modelo ainda não está disponível. "
+            "Aguarde a conclusão da modelagem e a geração de "
             "models/modelo.joblib."
         )
 
@@ -107,25 +118,25 @@ if pagina == "Vai atrasar?":
         metricas = load_metricas()
         modelo = load_model()
 
+        companhia = st.selectbox(
+            "Companhia aérea",
+            list(metricas["rotas"].keys())
+        )
+
+        destinos = list(metricas["rotas"][companhia].keys())
+
+        destino = st.selectbox(
+            "Destino",
+            destinos
+        )
+
+        quantidade_rota = metricas["rotas"][companhia][destino]
+
+        quantidade_companhia = sum(
+            metricas["rotas"][companhia].values()
+        )
+
         with st.form("form_previsao"):
-
-            companhia = st.selectbox(
-                "Companhia aérea",
-                list(metricas["rotas"].keys())
-            )
-
-            destinos = list(metricas["rotas"][companhia].keys())
-
-            destino = st.selectbox(
-                "Destino",
-                destinos
-            )
-
-            quantidade_rota = metricas["rotas"][companhia][destino]
-
-            quantidade_companhia = sum(
-                metricas["rotas"][companhia].values()
-            )
 
             data = st.date_input(
                 "Data prevista do voo",
@@ -199,12 +210,13 @@ if pagina == "Vai atrasar?":
 
                 st.caption(
                     f"Faixa do classificador: "
-                    f"{formatar_percentual(faixa['de'])} a "
-                    f"{formatar_percentual(faixa['ate'])}."
+                    f"{formatar_score(faixa['de'])} a "
+                    f"{formatar_score(faixa['ate'])}."
                 )
 
                 st.caption(
-                    f"Quantidade de voos nessa faixa: {faixa['voos']:,}"
+                    "Quantidade de voos nessa faixa: "
+                    f"{formatar_inteiro(faixa['voos'])}"
                 )
 
             if atrasara:
@@ -217,7 +229,7 @@ if pagina == "Vai atrasar?":
                 )
 
             st.caption(
-                f"Limiar de classificação: {formatar_percentual(limiar)}."
+                f"Limiar de classificação: {formatar_score(limiar)}."
             )
 
             st.caption(
@@ -340,7 +352,7 @@ else:
 
         st.markdown(
             f"**Limiar de classificação:** "
-            f"{formatar_percentual(metricas['limiar'])}"
+            f"{formatar_score(metricas['limiar'])}"
         )
 
         treino = metricas["periodo_treino"]
@@ -349,13 +361,19 @@ else:
         col1, col2 = st.columns(2)
 
         with col1:
-            st.metric("Voos no treinamento", f"{treino['voos']:,}")
+            st.metric(
+                "Voos no treinamento",
+                formatar_inteiro(treino["voos"])
+            )
             st.caption(
                 f"Período: {treino['inicio']} até {treino['fim']}"
             )
 
         with col2:
-            st.metric("Voos no teste", f"{periodo_teste['voos']:,}")
+            st.metric(
+                "Voos no teste",
+                formatar_inteiro(periodo_teste["voos"])
+            )
             st.caption(
                 f"Período: {periodo_teste['inicio']} "
                 f"até {periodo_teste['fim']}"
@@ -395,7 +413,7 @@ else:
 
         st.dataframe(
             tabela.style.format(formatar_decimal),
-            use_container_width=True
+            width="stretch"
         )
 
         st.caption(
@@ -425,7 +443,7 @@ else:
 
         st.dataframe(
             matriz_df,
-            use_container_width=True
+            width="stretch"
         )
 
         mostrar_figura(
@@ -498,8 +516,6 @@ else:
         st.divider()
 
 
-
-        st.header("Limitações do modelo")
 
         if LIMITACOES_PATH.exists():
 
