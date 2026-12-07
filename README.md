@@ -65,7 +65,7 @@ O dicionário de variáveis está em `docs/dicionario_variaveis.md`.
 
 ## Como rodar
 
-Requer Python 3.11 ou mais novo (o projeto foi desenvolvido com o 3.13).
+Requer Python 3.12 ou mais novo, porque o `numpy` fixado no `requirements.txt` não instala no 3.11 (o projeto foi desenvolvido com o 3.13).
 
 ```bash
 python -m venv .venv
