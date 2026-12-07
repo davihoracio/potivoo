@@ -46,6 +46,10 @@ As métricas do teste (agosto a outubro de 2026, 2.284 voos, 14,0% atrasados) fo
 
 Versão detalhada, com os números da análise de erros, em `docs/limitacoes.md`.
 
+## Dificuldades
+
+Os dados deram mais trabalho que o modelo. O script de download montava errado o nome de alguns CSVs, porque a ANAC não põe zero à esquerda no mês, e baixar os 24 meses direto do site é lento; por isso o `src.download` passou a usar o nome da ANAC e a baixar, por padrão, uma cópia dos arquivos publicada numa release, conferida por checksum. Na preparação, a leitura das datas precisou ser corrigida e a base recalculada, e a exploração revelou um voo (MSI 6549) com partida 4.260 minutos antes da prevista, uma inconsistência de data que nos fez voltar ao notebook 01 para tirá-lo do alvo. Na modelagem, o `HistGradientBoostingClassifier` separa por padrão 10% do treino ao acaso para decidir quando parar, sem respeitar a ordem do tempo; só percebemos isso depois da primeira análise de erros, desligamos o `early_stopping` e refizemos a análise. O peso `balanced` infla a pontuação (média de 0,45 para uma taxa real de 0,14), então o app mostra a taxa real de atraso de cada faixa em vez da pontuação. Por fim, o mês ficou fora dos preditores, porque agosto a outubro só têm um ano de histórico no treino, e o README passou a exigir Python 3.12, porque o `numpy` fixado no `requirements.txt` não instala no 3.11.
+
 ## Dados
 
 - **Fonte:** VRA — [Voo Regular Ativo (ANAC)](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/historico-de-voos), CSVs mensais
