@@ -1,7 +1,10 @@
+"""App Streamlit: previsão de atraso de voos partindo de Natal (SBSG)."""
+
 import json
 import sys
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import joblib
 import pandas as pd
@@ -17,6 +20,7 @@ MODEL_PATH = ROOT / "models" / "modelo.joblib"
 METRICAS_PATH = ROOT / "models" / "metricas.json"
 FIGURES_PATH = ROOT / "figures"
 LIMITACOES_PATH = ROOT / "docs" / "limitacoes.md"
+FUSO_NATAL = ZoneInfo("America/Fortaleza")
 
 st.set_page_config(
     page_title="Voos Natal: vai atrasar?",
@@ -56,8 +60,18 @@ def formatar_inteiro(valor):
     return f"{valor:,}".replace(",", ".")
 
 
+def formatar_data(texto_iso):
+    """Converte uma data AAAA-MM-DD para DD/MM/AAAA."""
+    return date.fromisoformat(texto_iso).strftime("%d/%m/%Y")
+
+
 def encontrar_faixa_risco(score, faixas):
-    """Localiza a faixa histórica correspondente ao score do modelo."""
+    """
+    Localiza a faixa histórica correspondente à saída do classificador.
+
+    Os intervalos são fechados à esquerda e abertos à direita,
+    exceto a última faixa, que também inclui o valor 1.
+    """
     for faixa in faixas:
         dentro = (
             score >= faixa["de"]
@@ -92,7 +106,7 @@ pagina = st.sidebar.radio(
 )
 
 
-#Pagina principal: Vai atrasar?
+# Página principal: Vai atrasar?
 
 if pagina == "Vai atrasar?":
 
@@ -136,16 +150,21 @@ if pagina == "Vai atrasar?":
             metricas["rotas"][companhia].values()
         )
 
+        agora = datetime.now(FUSO_NATAL)
+
         with st.form("form_previsao"):
 
             data = st.date_input(
                 "Data prevista do voo",
-                value=date.today(),
-                min_value=date.today()
+                value=agora.date(),
+                min_value=agora.date(),
+                key="data_voo"
             )
 
             hora = st.time_input(
-                "Hora prevista do voo"
+                "Hora prevista do voo",
+                value=agora.time().replace(second=0, microsecond=0),
+                key="hora_voo"
             )
 
             enviar = st.form_submit_button("Consultar chance de atraso")
@@ -239,15 +258,11 @@ if pagina == "Vai atrasar?":
             )
 
 
-
-
-
-
 # Segunda página: Panorama.
 
 elif pagina == "Panorama":
 
-    st.title(" Panorama dos atrasos")
+    st.title("Panorama dos atrasos")
 
     st.write(
         "Explore as características dos atrasos nos voos que partem "
@@ -321,9 +336,7 @@ elif pagina == "Panorama":
             )
 
 
-
-
-# Pagina "Sobre o modelo"
+# Página "Sobre o modelo"
 
 else:
 
@@ -366,7 +379,8 @@ else:
                 formatar_inteiro(treino["voos"])
             )
             st.caption(
-                f"Período: {treino['inicio']} até {treino['fim']}"
+                f"Período: {formatar_data(treino['inicio'])} até "
+                f"{formatar_data(treino['fim'])}"
             )
 
         with col2:
@@ -375,8 +389,8 @@ else:
                 formatar_inteiro(periodo_teste["voos"])
             )
             st.caption(
-                f"Período: {periodo_teste['inicio']} "
-                f"até {periodo_teste['fim']}"
+                f"Período: {formatar_data(periodo_teste['inicio'])} "
+                f"até {formatar_data(periodo_teste['fim'])}"
             )
 
         st.divider()
@@ -424,7 +438,6 @@ else:
         st.divider()
 
         # Matriz de confusão
-     
 
         st.header("Matriz de confusão")
 
@@ -455,21 +468,22 @@ else:
 
         st.divider()
 
-      #Importância das variáveis
+        # Importância das variáveis
 
         st.header("Importância das variáveis")
 
         mostrar_figura(
             "03_importancia_variaveis.png",
             "Importância das variáveis utilizadas",
-            "O gráfico apresenta a contribuição relativa das variáveis "
-            "para as decisões do modelo, conforme o método de importância "
-            "utilizado na modelagem."
+            "Importância por permutação: a queda no PR-AUC do conjunto "
+            "de teste quando os valores de cada variável são embaralhados. "
+            "Quanto maior a queda, mais o modelo depende da variável."
         )
 
         st.divider()
 
-      # Analise dos erros
+        # Análise dos erros
+
         st.header("Análise dos erros")
 
         st.write(
@@ -516,10 +530,16 @@ else:
         st.divider()
 
 
+        st.header("Limitações do modelo")
 
         if LIMITACOES_PATH.exists():
 
             limitacoes = LIMITACOES_PATH.read_text(encoding="utf-8")
+
+            # O título do documento repetiria o cabeçalho da seção.
+            if limitacoes.startswith("# "):
+                limitacoes = limitacoes.split("\n", 1)[1]
+
             st.markdown(limitacoes)
 
         else:
