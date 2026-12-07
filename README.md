@@ -21,7 +21,7 @@
 
 ## Principais resultados
 
-O teste (agosto a outubro de 2026, 2.284 voos, 14,0% atrasados) foi usado uma única vez, com o limiar de 0,54 escolhido antes no treino.
+As métricas do teste (agosto a outubro de 2026, 2.284 voos, 14,0% atrasados) foram calculadas uma única vez, com o limiar de 0,54 escolhido antes no treino.
 
 | Métrica (classe "atrasou") | Baseline | Modelo final |
 |---|---|---|
@@ -111,8 +111,8 @@ potivoo/
 
 | Integrante | Matrícula | Papel | Responsável por |
 |---|---|---|---|
-| Anna Letícia Fernandes Barbosa | 20240018947 | Dados | Coleta, limpeza e preparação (notebook 01), exploração (notebook 02), revisão de vazamento e limitações |
-| Davi Horácio de Souza | 20250059934 | Modelagem | Divisão temporal, download dos dados, modelo de árvores com validação temporal, desbalanceamento e limiar, avaliação no teste e análise de erros (notebook 03) |
-| Luiz Henrique Freire de França | 20250032190 | Produto | README, features, dicionário de variáveis, estilo dos gráficos, baseline e regressão logística, app, slides e entrega |
+| Anna Letícia Fernandes Barbosa | 20240018947 | Dados | Download e validação dos dados, limpeza e preparação (notebook 01), exploração (notebook 02), revisão de vazamento, limitações, consolidação dos notebooks, slides de dados e exploração |
+| Davi Horácio de Souza | 20250059934 | Modelagem | Divisão temporal, script de download (`src/download.py`), modelo de árvores com validação temporal, desbalanceamento e limiar, avaliação no teste, modelo salvo e `metricas.json`, análise de erros e conclusão (notebook 03), consolidação dos notebooks, slides de método e resultados |
+| Luiz Henrique Freire de França | 20250032190 | Produto | README, features, dicionário de variáveis, estilo dos gráficos, baseline e regressão logística, app e publicação, template, estrutura, abertura e conclusão dos slides, revisão final e entrega |
 
-As tarefas de cada pessoa estão nas [issues](https://github.com/davihoracio/potivoo/issues) e no `docs/PLANO.md`. Todos revisam o trabalho dos outros e devem conseguir explicar o projeto inteiro.
+As tarefas de cada pessoa estão nas [issues](https://github.com/davihoracio/potivoo/issues). Todos revisam o trabalho dos outros e devem conseguir explicar o projeto inteiro.
