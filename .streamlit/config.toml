@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#15181E"
+backgroundColor = "#F2F4F7"
+secondaryBackgroundColor = "#E6ECF2"
+textColor = "#15181E"
+borderColor = "#D8DEE6"
+linkColor = "#1F5FD6"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap"
+baseRadius = "large"
+buttonRadius = "full"
+showWidgetBorder = false
+
+[client]
+toolbarMode = "minimal"
