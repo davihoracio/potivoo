@@ -4,6 +4,8 @@
 
 **Trilha B (predição):** classificação supervisionada com dados públicos da ANAC, entregue como um app em Streamlit apoiado por notebooks documentados.
 
+**App publicado:** [potivoo.streamlit.app](https://potivoo.streamlit.app/)
+
 ## Definição do problema
 
 | Item | Definição |
