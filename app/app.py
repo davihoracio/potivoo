@@ -87,7 +87,9 @@ ESTILO = """
 
 [data-testid="stHeader"] { background: transparent; }
 [data-testid="stDecoration"] { display: none; }
-.stMainBlockContainer { max-width: 1240px; padding: 1.5rem 2.5rem 3rem; }
+/* o cabeçalho fixo do Streamlit tem 60px e, no Cloud, a barra de ferramentas
+   ocupa toda a largura: o conteúdo começa abaixo dele para não bloquear cliques */
+.stMainBlockContainer { max-width: 1240px; padding: 4.75rem 2.5rem 3rem; }
 
 /* barra superior */
 .pv-logo {
@@ -100,7 +102,7 @@ ESTILO = """
   font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
   padding: 9px 20px; border-radius: 999px; margin: 0;
 }
-.st-key-nav [data-testid="stPageLink-NavLink"] { background: transparent; padding: 4px 6px; }
+.st-key-nav [data-testid="stPageLink-NavLink"] { background: transparent; padding: 10px 14px; }
 .st-key-nav [data-testid="stPageLink-NavLink"] p {
   font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
   color: #8A93A0;
@@ -109,7 +111,7 @@ ESTILO = """
 .st-key-nav [class*="st-key-ativo-"] [data-testid="stPageLink-NavLink"] p { color: var(--pv-ink); }
 
 /* abertura de cada página */
-.pv-hero { position: relative; overflow: hidden; padding: 36px 0 12px; }
+.pv-hero { position: relative; overflow: hidden; padding: 24px 0 12px; }
 .pv-hero > * { position: relative; z-index: 1; }
 .pv-hero > .pv-ghost {
   position: absolute; right: -8px; top: 0; z-index: 0;
@@ -234,14 +236,15 @@ ESTILO = """
 .pv-rodape p { font-size: 13px; color: var(--pv-muted); margin: 0; }
 
 @media (max-width: 900px) {
-  .stMainBlockContainer { padding: 1rem 1.1rem 2rem; }
+  .stMainBlockContainer { padding: 4.5rem 1.1rem 2rem; }
   .pv-hero > .pv-plane { display: none; }
   .pv-grid.c3, .pv-grid.c4 { grid-template-columns: repeat(2, 1fr); }
   .st-key-barra { padding: 16px 18px; }
 }
 @media (max-width: 640px) {
   .pv-pill-wrap { display: none; }
-  .st-key-nav { gap: 0.4rem; }
+  .st-key-nav { gap: 0; }
+  .st-key-nav [data-testid="stPageLink-NavLink"] { padding: 10px 8px; }
   .st-key-nav [data-testid="stPageLink-NavLink"] p { font-size: 12px; }
   .pv-eyebrow { letter-spacing: 4px; }
   .pv-linha { flex-direction: column; }
